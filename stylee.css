@@ -1,0 +1,113 @@
+*{ 
+    padding: 0px;
+    margin: 0px;
+}
+
+body{
+    background-color: rgb(3, 3, 45);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+form{
+    position: relative;
+    background-color: #0000889f;
+    padding: 10px;
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+/* بوردر نور بس */
+form::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        red,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        magenta,
+        red
+    );
+
+    background-size: 300%;
+    animation: glowMove 5s linear infinite;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes glowMove {
+    0%{ background-position: 0%; }
+    100%{ background-position: 300%; }
+}
+
+form input{
+    background-color: #0000aaa0;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 10px;
+    flex-basis: 200px;
+    flex-grow: 1;
+}
+
+/* 🔥 الزرار الجديد */
+button{
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(45deg, #0af, #00f);
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    flex-basis: 30px;
+    flex-grow: 1;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #0af, 0 0 20px #00f;
+}
+
+button:active{
+    transform: scale(0.95);
+}
+
+/* لمعة متحركة */
+button::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    opacity: 0;
+}
+
+button:hover::before{
+    opacity: 1;
+    animation: shine 1s linear;
+}
+
+@keyframes shine{
+    0%{ transform: translateX(-100%); }
+    100%{ transform: translateX(100%); }
+}
